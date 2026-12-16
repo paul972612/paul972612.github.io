@@ -1,0 +1,755 @@
+/* ---------------------------------------------------------------- */
+/* Fonts                                                             */
+/* ---------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist";
+  src: url("../fonts/Geist-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../fonts/GeistMono-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Theme tokens                                                      */
+/* ---------------------------------------------------------------- */
+
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #7a7a7a;
+  --line: #0a0a0a;
+  --line-w: 2px;
+  --accent: #0000ff;
+  --blue: #0000ff;      /* deep blue plate for active / hover states */
+  --on-blue: #ffffff;
+  --glow-opacity: 0;
+
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --pad: 1.5rem;
+  --gap: 1rem;          /* space between tiles */
+  --tile: 400px;        /* normal tile size */
+  --theme-t: background-color .35s ease, color .35s ease, border-color .35s ease;
+
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --bg: #0a0a0b;
+  --fg: #f2f2f2;
+  --muted: #8a8a8e;
+  --line: #f2f2f2;
+  --accent: #6b6bff;
+  --glow-opacity: 1;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.45;
+  transition: var(--theme-t);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* very dark blue shadow in the middle of the page, dark mode only */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(0, 0, 255, 0.22), transparent 100%);
+  opacity: var(--glow-opacity);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity .5s ease;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+ul { list-style: none; margin: 0; padding: 0; }
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.site-header,
+.name-bar,
+.filter-bar,
+.layout,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------------------------------------------------------- */
+/* Word buttons: sort, filters, nav, footer                           */
+/* grey/plain at rest, blue text on hover, blue plate when active     */
+/* ---------------------------------------------------------------- */
+
+.plate-btn {
+  display: inline;
+  padding: 0.04em 0.28em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: var(--theme-t), opacity .15s ease;
+}
+
+.plate-btn:hover {
+  color: var(--blue);
+}
+
+.plate-btn.is-active,
+.plate-btn.is-active:hover {
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.plate-btn.is-disabled {
+  color: color-mix(in srgb, var(--muted) 45%, var(--bg));
+  pointer-events: none;
+}
+
+/* nav + footer links: the blue plate shows on hover */
+.site-nav a,
+.site-footer a {
+  padding: 0.04em 0.28em;
+  transition: var(--theme-t);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"],
+.site-footer a:hover,
+.site-footer a[aria-current="page"],
+.site-nav a:focus-visible,
+.site-footer a:focus-visible {
+  background: var(--blue);
+  color: var(--on-blue);
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Header                                                             */
+/* ---------------------------------------------------------------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem var(--pad);
+  border-bottom: var(--line-w) solid var(--line);
+  transition: var(--theme-t);
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.4rem;
+  margin-right: -0.28em; /* align the last word, not its plate, with the edge */
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Dark/light toggle: black square in light mode, framed white square in dark */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+
+.theme-toggle-square {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: var(--fg);
+  outline: var(--line-w) solid transparent;
+  outline-offset: 3px;
+  transition: transform .5s cubic-bezier(.65,0,.35,1), background-color .35s ease, outline-color .35s ease;
+}
+
+html[data-theme="dark"] .theme-toggle-square {
+  transform: rotate(90deg);
+  outline-color: var(--fg);
+}
+
+/* ---------------------------------------------------------------- */
+/* Name bar                                                           */
+/* ---------------------------------------------------------------- */
+
+.name-bar {
+  padding: 0.6rem var(--pad) 1.1rem;
+  border-bottom: var(--line-w) solid var(--line);
+}
+
+.site-name {
+  width: max-content; /* so fitName() can measure the text itself */
+  margin: 0;
+  padding-bottom: 0.2em; /* room for the descender of the "p" */
+  font-weight: 700;
+  font-size: clamp(3rem, 11vw, 14rem); /* refined by fitName() in main.js */
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.site-intro {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+/* ---------------------------------------------------------------- */
+/* Filter bar: topics row, skills row (left) + sort (right)          */
+/* ---------------------------------------------------------------- */
+
+.filter-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1rem var(--pad);
+  border-bottom: var(--line-w) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.filter-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.filter-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.filter-label {
+  flex: none;
+  width: 5.5em;
+  margin: 0;
+  font: inherit;
+  color: var(--fg);
+  cursor: default;
+}
+
+.filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  margin-left: -0.28em; /* line the first word up with the label column */
+}
+
+.filter-item,
+.sort-btn {
+  color: var(--muted);
+}
+
+.filter-count {
+  margin-left: 0.25em;
+  font-size: 0.7em;
+  vertical-align: 0.35em;
+  opacity: 0.7;
+}
+
+.sort-toggle {
+  display: flex;
+  flex: none;
+  gap: 0.4rem;
+  margin-right: -0.28em;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Project grid: free-standing framed tiles, flip on click            */
+/* ---------------------------------------------------------------- */
+
+.layout {
+  padding: var(--pad);
+}
+
+.project-grid {
+  display: grid;
+  /* as many ~400px tiles per row as fit completely; they stretch a little to
+     fill the row, and a single tile shrinks once even one no longer fits */
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 100%), 1fr));
+  gap: var(--gap);
+}
+
+.tile-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  perspective: 1400px;
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  transform-style: preserve-3d;
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.tile-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.3,.75,.25,1);
+}
+
+.tile.is-flipped .tile-inner {
+  transform: rotateY(180deg);
+}
+
+.tile-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.7rem 0.6rem;
+  border: var(--line-w) solid var(--line);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transition: var(--theme-t);
+}
+
+.tile-front {
+  background: var(--bg);
+  isolation: isolate;
+}
+
+/* hover: blue slides in from the left, and on leave slides out to the right */
+.tile-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s cubic-bezier(.65,0,.35,1);
+}
+
+.tile:hover .tile-front::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.tile:hover .tile-front {
+  color: var(--on-blue);
+  transition: color .25s ease .12s;
+}
+
+.tile-back {
+  background: var(--fg);
+  color: var(--bg);
+  transform: rotateY(180deg);
+}
+
+.tile-top,
+.tile-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tile-meta {
+  justify-content: flex-end;
+  min-height: 1.45em; /* keeps the title box the same size without a tag */
+}
+
+.tile-title-box {
+  flex: 1;
+  min-height: 0;
+  padding: 0.35rem 0;
+  overflow: hidden;
+}
+
+.tile-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 2rem; /* refined by fitTitles() in main.js */
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  hyphens: manual;
+}
+
+.tile-back-body {
+  flex: 1;
+  min-height: 0;
+  margin: 0.5rem 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.tile-back-title {
+  margin: 0 0 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.tile-summary,
+.tile-description {
+  margin: 0 0 0.7rem;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.tile-description {
+  opacity: 0.72;
+}
+
+.tile-tags {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.tile-link {
+  padding: 0.1em 0.35em;
+  background: var(--blue);
+  color: var(--on-blue);
+  transition: opacity .15s ease;
+}
+
+.tile-link:hover {
+  opacity: 0.8;
+}
+
+.project-grid.is-empty::after {
+  content: "No projects match this combination.";
+  grid-column: 1 / -1;
+  padding: 3rem var(--pad);
+  border: var(--line-w) solid var(--line);
+  font-family: var(--font-mono);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- */
+/* Footer                                                             */
+/* ---------------------------------------------------------------- */
+
+.site-footer {
+  display: flex;
+  gap: 1.4rem;
+  padding: 1.1rem var(--pad);
+  padding-left: calc(var(--pad) - 0.28em);
+  border-top: var(--line-w) solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: var(--theme-t);
+}
+
+/* ---------------------------------------------------------------- */
+/* Subpages (cv / social / imprint / privacy)                         */
+/* ---------------------------------------------------------------- */
+
+.subpage {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page-head {
+  padding-top: 1rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 0 0 0.6rem -0.28em;
+  padding: 0.04em 0.28em;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  transition: var(--theme-t);
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  background: var(--blue);
+  color: var(--on-blue);
+  outline: none;
+}
+
+.page-title {
+  margin: 0;
+  padding-bottom: 0.12em;
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.page-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 1.5rem var(--pad) 3rem;
+}
+
+.prose {
+  max-width: 44rem;
+}
+
+.prose h2 {
+  margin: 2rem 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.prose h2:first-child {
+  margin-top: 0;
+}
+
+.prose p,
+.prose ul {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.prose a:hover {
+  color: var(--accent);
+}
+
+.prose .note {
+  color: var(--muted);
+}
+
+/* social: big framed link tiles, blue slides in on hover like the projects */
+.link-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 100%), 1fr));
+  gap: var(--gap);
+}
+
+.link-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 2 / 1;
+  padding: 0.55rem 0.7rem 0.6rem;
+  border: var(--line-w) solid var(--line);
+  isolation: isolate;
+  transition: var(--theme-t);
+}
+
+.link-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s cubic-bezier(.65,0,.35,1);
+}
+
+.link-tile:hover::before,
+.link-tile:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.link-tile:hover,
+.link-tile:focus-visible {
+  color: var(--on-blue);
+  outline: none;
+  transition: color .25s ease .12s;
+}
+
+.link-tile-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.link-tile-name {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ---------------------------------------------------------------- */
+/* Responsive                                                         */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  :root {
+    --pad: 1rem;
+  }
+
+  .site-nav {
+    gap: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .site-intro {
+    font-size: 1.05rem;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .filter-rows {
+    width: 100%;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .filter-label {
+    width: auto;
+    cursor: pointer;
+  }
+
+  .filter-label::after {
+    content: " +";
+  }
+
+  .filter-label.is-open::after {
+    content: " \2212";
+  }
+
+  .filter-list {
+    display: none;
+    margin: 0.5rem 0 0.3rem -0.28em;
+  }
+
+  .filter-list.is-open {
+    display: flex;
+  }
+
+  .sort-toggle {
+    align-self: flex-end;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-front::before,
+  .link-tile::before {
+    transition-duration: .01s;
+  }
+
+  .tile-inner {
+    transition-duration: .01s;
+  }
+}
