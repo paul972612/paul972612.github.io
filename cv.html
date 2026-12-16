@@ -23,13 +23,17 @@
 
 <section class="name-bar page-head">
   <a class="back-link" href="index.html">&larr; back</a>
-  <h1 class="page-title">cv</h1>
+  <div class="cv-head">
+    <h1 class="page-title">cv</h1>
+    <div class="sort-toggle cv-toggle" role="group" aria-label="Show work or education">
+      <button class="plate-btn sort-btn cv-view-btn is-active" type="button" data-view="work" aria-pressed="true">work</button>
+      <button class="plate-btn sort-btn cv-view-btn" type="button" data-view="education" aria-pressed="false">education</button>
+    </div>
+  </div>
 </section>
 
 <main class="page-body">
-  <div class="prose">
-    <p class="note">Coming soon.</p>
-  </div>
+  <div class="cv-timeline" id="cv-timeline" aria-live="polite"></div>
 </main>
 
 <footer class="site-footer">
@@ -37,5 +41,6 @@
   <a href="privacy.html">Privacy</a>
 </footer>
 
+<script src="js/cv.js"></script>
 </body>
 </html>

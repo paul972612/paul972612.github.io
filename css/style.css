@@ -1390,6 +1390,145 @@ html[data-theme="dark"] .tile-steps li::before {
 }
 
 /* ---------------------------------------------------------------- */
+/* CV: title with work/education switch, years on the left and       */
+/* portrait tiles (the social tiles turned 90°) that flip            */
+/* ---------------------------------------------------------------- */
+
+.cv-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.cv-toggle {
+  padding-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.cv-timeline {
+  --cv-year-col: 6rem;
+  position: relative;
+}
+
+/* years at equal spacing down the left edge */
+.cv-axis {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cv-year-col);
+}
+
+.cv-year-label {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%); /* the label sits centred on its mark */
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--muted);
+}
+
+/* one box per station, from end date (top) to start date (bottom) */
+.cv-track {
+  position: absolute;
+}
+
+.cv-cell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1400px;
+}
+
+/* narrow screens: a plain list, newest first */
+.cv-timeline.is-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.cv-timeline.is-list .cv-track {
+  position: relative;
+  width: min(100%, 340px);
+  aspect-ratio: 1 / 1.4;
+}
+
+.cv-front-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cv-name {
+  margin: 0 0 0.7rem;
+  font-size: 3.2rem; /* shrunk per tile by fitNames() in cv.js */
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  overflow-wrap: normal;
+}
+
+.cv-role {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.28;
+}
+
+.cv-back .tile-back-title {
+  font-size: 1.55rem;
+}
+
+.cv-back .tile-steps li {
+  font-size: 1.08rem;
+  line-height: 1.38;
+}
+
+.cv-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.7rem;
+  background: var(--blue);
+  color: var(--on-blue);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.cv-link:hover,
+.cv-link:focus-visible {
+  background: var(--bg);
+  color: var(--blue);
+  outline: none;
+}
+
+@media (max-width: 860px) {
+  .cv-timeline {
+    --cv-year-col: 3.6rem;
+  }
+
+  .cv-year-label {
+    font-size: 0.9rem;
+  }
+
+  .cv-name {
+    font-size: 2.6rem;
+  }
+}
+
+/* ---------------------------------------------------------------- */
 /* Responsive                                                         */
 /* ---------------------------------------------------------------- */
 
