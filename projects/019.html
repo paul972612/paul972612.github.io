@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drone logistics planning tool — Paul Sauter</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+</head>
+<body class="subpage project-page">
+
+<header class="site-header">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <span class="theme-toggle-square"></span>
+  </button>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="../contact.html">contact</a>
+    <a href="../cv.html">cv</a>
+    <a href="../social.html">social</a>
+  </nav>
+</header>
+
+<section class="name-bar page-head">
+  <a class="back-link" href="../index.html">&larr; back</a>
+  <h1 class="page-title">Drone logistics planning tool</h1>
+  <p class="project-meta"><span>019</span><span>2026</span><span>Private · Planning MVP</span><span>digitalisation &amp; tools · modelling &amp; coding</span></p>
+</section>
+
+<main class="page-body">
+  <article class="project">
+
+    <div class="project-intro">
+      <div>
+        <p class="lead">How quickly can <strong>open data</strong> be turned into a sensible planning tool? This MVP does not ask how the drone flies, but: <strong>which corridors are plausible, where do hubs belong, and who is affected?</strong> The first version was built in one evening.</p>
+        <a class="project-cta" href="https://paul972612.github.io/drone-logistics-planning-mvp/" target="_blank" rel="noopener"><span>OPEN THE TOOL</span><span>&nearr;</span></a>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Planning MVP, private project; no real-time data</dd></div>
+        <div><dt>Year</dt><dd>November 2026</dd></div>
+        <div><dt>Area</dt><dd>Berlin-Buch, Panketal and Bernau, about 150 km²</dd></div>
+        <div><dt>Data</dt><dd>OpenStreetMap (ODbL), 2022 census on a 100 m grid (Destatis, dl-de/by-2-0), official drone geozones (dipul, WMS)</dd></div>
+        <div><dt>Stack</dt><dd>Python (geopandas, h3, pyproj) generates a single HTML file (≈ 7 MB) with Leaflet, deck.gl and h3-js</dd></div>
+        <div><dt>Tool</dt><dd><a href="https://paul972612.github.io/drone-logistics-planning-mvp/" target="_blank" rel="noopener">drone-logistics-planning-mvp ↗</a></dd></div>
+      </dl>
+    </div>
+
+    <div class="project-cols is-flush">
+      <section class="project-col">
+        <h2>Why</h2>
+        <p>Drone logistics for lab samples, medicines or shopping is mostly discussed in technical or aviation-law terms. <strong>Spatial planning is missing</strong>, especially at the urban edge, where Berlin and Brandenburg meet and public services are at their weakest.</p>
+        <p>The tool uses simplified restrictions based on § 21h of the German Air Traffic Regulations (LuftVO) and a simplified SORA 2.5 ground risk assessment on an H3 hexagon grid (≈ 66 m).</p>
+      </section>
+
+      <section class="project-col">
+        <h2>Example routes</h2>
+        <div class="question">
+          <p>Three example routes start at a hospital in Berlin-Buch:</p>
+          <ol>
+            <li>R1 to Bernau</li>
+            <li>R2 to Panketal</li>
+            <li>R3 to Schönow</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <section class="project-section">
+      <h2>What the tool does</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <tbody>
+            <tr><td><strong>Routing</strong></td><td>Click on start and destination; Dijkstra runs in the browser, ≈ 10 ms per route.</td></tr>
+            <tr><td><strong>Restrictions</strong></td><td>Residential areas, protected areas, 100 m buffers around motorways, railways and power lines, hospitals.</td></tr>
+            <tr><td><strong>SORA 2.5</strong></td><td>Ground risk class per hexagon, route and take-off/landing zone, plus a lower-risk alternative.</td></tr>
+            <tr><td><strong>Key figures</strong></td><td>Length, detour, flight time, residents flown over, crossings, tallest building.</td></tr>
+            <tr><td><strong>Distribution</strong></td><td>Who is flown over? By rent level, share of foreign nationals and share of people aged 65+.</td></tr>
+            <tr><td><strong>3D</strong></td><td>40,920 OSM buildings, flight height 30–150 m.</td></tr>
+            <tr><td><strong>Geozones</strong></td><td>The official drone geozones as a live overlay for comparison.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Routes in 2D</h2>
+      <figure class="figure" style="margin-top: 0;">
+        <img src="img/019-2d.jpg" alt="Hexagon map with restriction zones and three drone routes, next to a panel with key figures" loading="lazy">
+        <figcaption><b>Fig. 1</b> 2D view: restriction grid and three routes from the hospital in Berlin-Buch, key figures panel on the right. Solid = optimal route (restrictions + population density), dashed = SORA alternative, grey = straight line.</figcaption>
+      </figure>
+
+      <div class="figure-grid">
+        <figure class="figure">
+          <img src="img/019-sora.jpg" alt="Hexagon map of ground risk classes in shades of red" loading="lazy">
+          <figcaption><b>Fig. 2a</b> SORA ground risk class (iGRC) per hexagon.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="img/019-density.jpg" alt="Hexagon map of population density" loading="lazy">
+          <figcaption><b>Fig. 2b</b> Population density.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="img/019-elderly.jpg" alt="Hexagon map of the share of people aged 65 and over in shades of blue" loading="lazy">
+          <figcaption><b>Fig. 2c</b> Share of people aged 65+, 2022 census, 100 m grid.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="img/019-demand.jpg" alt="Hexagon map of people aged 65 and over living far from a pharmacy" loading="lazy">
+          <figcaption><b>Fig. 2d</b> Need: people aged 65+ living more than 1 km from a pharmacy.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Buildings in 3D</h2>
+      <figure class="figure" style="margin-top: 0;">
+        <img src="img/019-3d.jpg" alt="3D view of buildings in Berlin-Buch in blue and grey with two drone routes above them" loading="lazy">
+        <figcaption><b>Fig. 3</b> Berlin-Buch with OSM buildings to scale, routes at 100 m flight height. Dark blue = height from the OSM tag, light blue = from the number of storeys, grey = type standard.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2>Who is flown over?</h2>
+      <p>Share of residents flown over who live in the third of the area with the lowest rent, the highest share of foreign nationals or the highest share of people aged 65+ (each weighted by population). “Area” is the reference. Small numbers and area-based data show a tendency, not a statement about individuals.</p>
+      <div class="data-table-wrap" style="margin-top: 1.5rem;">
+        <table class="data-table">
+          <thead>
+            <tr><th></th><th>Residents</th><th>Lowest rent</th><th>Most foreign nationals</th><th>Most aged 65+</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Straight lines</td><td>4,720</td><td>41%</td><td>35%</td><td>32%</td></tr>
+            <tr><td>Optimal routes</td><td>2,610</td><td>52%</td><td>23%</td><td>33%</td></tr>
+            <tr><td>With SORA alternative</td><td>2,030</td><td>25%</td><td>9%</td><td>30%</td></tr>
+            <tr><td>Area (reference)</td><td>105,020</td><td>30%</td><td>25%</td><td>33%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Key findings</h2>
+      <ol class="findings">
+        <li>
+          <h3>Building heights are not the problem</h3>
+          <p>At a flight height of 100 m, 66–75 m of clearance remain to the tallest building under the routes. The conflicts lie on the ground.</p>
+        </li>
+        <li>
+          <h3>The hub location decides</h3>
+          <p>Take-off and landing zones in dense built-up areas keep a route at ground risk class 7, however well it avoids obstacles on the way. For R2 there is no lower-risk alternative.</p>
+        </li>
+        <li>
+          <h3>Less overflight, but distributed differently</h3>
+          <p>R1 flies over 62% fewer people than the straight line (940 instead of 2,460). But 52% of those flown over live in the lowest-rent third, compared with 30% across the area. The social data evaluates the routes; it does not steer the routing.</p>
+        </li>
+      </ol>
+    </section>
+
+    <div class="project-cols is-flush">
+      <section class="project-col">
+        <h2>Limits</h2>
+        <ul class="points">
+          <li>Zones are rebuilt from OSM, not taken from the official geozones.</li>
+          <li>Residential population from 2022, no daytime population.</li>
+          <li>SORA only up to step 2 (iGRC), without mitigations and air risk.</li>
+          <li>Cost weights are set, not calibrated; 87% of building heights are estimated.</li>
+        </ul>
+      </section>
+
+      <section class="project-col">
+        <h2>Next steps</h2>
+        <ul class="points">
+          <li>A generator for other urban edges, e.g. Spandau–Falkensee.</li>
+          <li>All of Berlin with the official airspace restrictions and LoD2 buildings.</li>
+          <li>A catalogue of data and data gaps as a step towards a mobility data space.</li>
+          <li>Workshops with municipalities and regional planning.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="project-section">
+      <a class="project-cta" href="https://paul972612.github.io/drone-logistics-planning-mvp/" target="_blank" rel="noopener"><span>OPEN THE TOOL</span><span>&nearr;</span></a>
+    </section>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <a href="../imprint.html">Imprint / Legal Notice</a>
+  <a href="../privacy.html">Privacy</a>
+</footer>
+
+</body>
+</html>

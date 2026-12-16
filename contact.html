@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Paul Sauter</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+</head>
+<body class="subpage">
+
+<header class="site-header">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <span class="theme-toggle-square"></span>
+  </button>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="contact.html" aria-current="page">contact</a>
+    <a href="cv.html">cv</a>
+    <a href="social.html">social</a>
+  </nav>
+</header>
+
+<section class="name-bar page-head">
+  <a class="back-link" href="index.html">&larr; back</a>
+  <h1 class="page-title">contact</h1>
+</section>
+
+<main class="page-body">
+  <div class="contact-mail">
+    <span class="contact-label">email</span>
+    <div class="contact-row">
+      <span class="contact-address" id="contact-address">mail.paul.sauter@gmail.com</span>
+      <button class="plate-btn contact-copy" type="button" data-copy="mail.paul.sauter@gmail.com">copy</button>
+    </div>
+  </div>
+
+  <div class="link-tiles">
+    <a class="link-tile" href="mailto:mail.paul.sauter@gmail.com">
+      <span class="link-tile-meta"><span>01</span><span>&nearr;</span></span>
+      <span class="link-tile-name">Write me an email</span>
+    </a>
+  </div>
+</main>
+
+<script>
+  (function () {
+    var btn = document.querySelector(".contact-copy");
+    if (!btn) return;
+    function done() {
+      btn.textContent = "copied";
+      setTimeout(function () { btn.textContent = "copy"; }, 1600);
+    }
+    // older browsers / blocked clipboard: select the address and copy it
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById("contact-address"));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { if (document.execCommand("copy")) { done(); return; } } catch (e) {}
+      btn.textContent = "selected";
+    }
+    btn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(btn.dataset.copy).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+</script>
+
+<footer class="site-footer">
+  <a href="imprint.html">Imprint / Legal Notice</a>
+  <a href="privacy.html">Privacy</a>
+</footer>
+
+</body>
+</html>

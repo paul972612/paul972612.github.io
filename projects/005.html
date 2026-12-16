@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulating and modelling urban superblocks — Paul Sauter</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+</head>
+<body class="subpage project-page">
+
+<header class="site-header">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <span class="theme-toggle-square"></span>
+  </button>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="../contact.html">contact</a>
+    <a href="../cv.html">cv</a>
+    <a href="../social.html">social</a>
+  </nav>
+</header>
+
+<section class="name-bar page-head">
+  <a class="back-link" href="../index.html">&larr; back</a>
+  <h1 class="page-title">Simulating and modelling urban superblocks</h1>
+  <p class="project-meta"><span>005</span><span>2024</span><span>Uni · Term paper</span><span>mobility · urban development · modelling &amp; coding · data science</span></p>
+</section>
+
+<main class="page-body">
+  <article class="project">
+
+    <div class="project-intro">
+      <p class="lead">Superblocks only work as an area-wide structure: on their own, they simply push car traffic into the neighbouring streets. Yet in practice most cities build isolated pilot blocks. This paper transfers the district-wide approach of Berlin's Friedrichshain-Kreuzberg to three more planning areas <strong>using network modelling with the Python package superblockify</strong>, and tests whether the model reproduces existing plans and how much longer car trips become.</p>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Term paper in the Modelling module</dd></div>
+        <div><dt>Programme</dt><dd>Urban Futures (M.A.), FH Potsdam</dd></div>
+        <div><dt>Year</dt><dd>2024</dd></div>
+        <div><dt>Tools</dt><dd>Python, superblockify, OpenStreetMap, GHS-POP</dd></div>
+        <div><dt>Cases</dt><dd>Friedrichshain-Kreuzberg (Berlin), Favoriten (Vienna), Maxvorstadt (Munich), Darmstadt</dd></div>
+      </dl>
+    </div>
+
+    <div class="project-cols is-flush">
+      <section class="project-col">
+        <h2>Starting point</h2>
+        <ul class="points">
+          <li><strong>Planning practice:</strong> Vienna (Supergrätzl), Munich (Steinhuber mini-block) and Darmstadt (heiner*blocks) test single superblocks as learning environments. Only Friedrichshain-Kreuzberg plans for the whole district.</li>
+          <li><strong>Method:</strong> network analyses and simulations show up to 20–30% less traffic, but they are hardly used as an accessible planning tool for whole districts.</li>
+          <li><strong>Case selection:</strong> the areas come from our semester project on superblocks and mobility hubs (project 004).</li>
+        </ul>
+      </section>
+
+      <section class="project-col">
+        <h2>Research question</h2>
+        <div class="question">
+          <p>What does a traffic-optimised superblock model look like for Favoriten, Maxvorstadt and Darmstadt?</p>
+          <ol>
+            <li>Does the model reproduce existing superblock plans?</li>
+            <li>Which partitioning approach suits which area?</li>
+            <li>How much longer do car trips become within and between the superblocks?</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <section class="project-section">
+      <h2>Data and method</h2>
+      <ol class="steps">
+        <li><span class="step-label">01 Data</span><span class="step-title">OSM + GHS-POP</span><p>Street network from OpenStreetMap, population from GHS-POP R2023A distributed onto the network.</p></li>
+        <li><span class="step-label">02 Partitioning</span><span class="step-title">Residential approach</span><p>Splitting the network along OSM residential streets; alternative: the betweenness approach.</p></li>
+        <li><span class="step-label">03 Restriction</span><span class="step-title">No through traffic</span><p>Cars may only cross a superblock if it contains the start or the end of the trip.</p></li>
+        <li><span class="step-label">04 Evaluation</span><span class="step-title">Travel time ratio</span><p>Travel time with vs. without superblocks between all nodes; 1.2 = +20%.</p></li>
+        <li><span class="step-label">05 Validation</span><span class="step-title">Check against plans</span><p>Comparison of the partitioning with real planning areas.</p></li>
+      </ol>
+    </section>
+
+    <section class="project-section">
+      <h2>Model and real planning</h2>
+      <p>The algorithm partitions each area into superblocks; the bottom row shows what has actually been planned or built there.</p>
+      <figure class="figure">
+        <img src="img/005-modelling.jpg" alt="Four street networks partitioned into coloured superblocks, above four maps and plans of the real superblock projects" loading="lazy">
+        <figcaption><b>Fig. 1</b> Top: partitioning with the residential approach, each colour a superblock, black the main road network. Bottom: the planning area “Xhain beruhigt sich”, the Supergrätzl, the Steinhuber mini-block and heiner*blocks. Sources: Bezirksamt Friedrichshain-Kreuzberg (2023); Stadt Wien (2022); Rivas (2023); heiner*blocks (2023).</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2>Longer car trips</h2>
+      <figure class="figure" style="margin-top: 0;">
+        <img src="img/005-travel-times.jpg" alt="Eight network maps coloured from green to red by the increase in car travel time, for trips within and between superblocks" loading="lazy">
+        <figcaption><b>Fig. 2</b> Ratio of car travel time with to without superblocks; top: trips within the superblocks (innerhalb), bottom: all trips in the network (zwischen). Green = 1.0, no increase. The colour scales differ from map to map.</figcaption>
+      </figure>
+
+      <div class="data-table-wrap" style="margin-top: 2rem;">
+        <table class="data-table">
+          <thead>
+            <tr><th>Case</th><th>Match with planning</th><th>Within</th><th>Between</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Friedrichshain-Kreuzberg</td><td>Planning area congruent</td><td>≤ 4%</td><td>mostly ≤ 6%, up to 14% on the Spree bank</td></tr>
+            <tr><td>Favoriten</td><td>Supergrätzl as its own block</td><td>2.5–10%, Inzersdorfer Straße 20%</td><td>mostly 5%, max. 17.5%</td></tr>
+            <tr><td>Maxvorstadt</td><td>Mini-block recognisable, one large block in the north</td><td>northern block 15–20%</td><td>10–20%, western Theresienstraße up to 35%</td></tr>
+            <tr><td>Darmstadt</td><td>Lichtenberg, Gutenberg and Viktoria blocks</td><td>city centre ~15%, outer areas 50–70%</td><td>city centre ~10%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Key findings</h2>
+      <ol class="findings">
+        <li>
+          <h3>The model reproduces real planning</h3>
+          <p>In all four areas, the algorithmic partitioning matches existing plans, from the district-wide concept in Friedrichshain-Kreuzberg to the small Steinhuber mini-block. The comparison is visual, not based on a similarity measure.</p>
+        </li>
+        <li>
+          <h3>The residential approach works</h3>
+          <p>OSM data on residential streets was good enough in every case. The residential-street logic mirrors planning practice without having to estimate traffic flows.</p>
+        </li>
+        <li>
+          <h3>A district-wide structure costs little travel time</h3>
+          <p>In Friedrichshain-Kreuzberg, car trips within the blocks become at most 4% longer, and mostly less than 6% across the whole network. A holistic approach and accessibility are not mutually exclusive.</p>
+        </li>
+        <li>
+          <h3>Large blocks and the urban fringe are the bottlenecks</h3>
+          <p>The biggest increases occur in large blocks (Maxvorstadt north: 15–20%, up to 35% across the network) and in Darmstadt's outer areas (50–70%). In the city centres, the increase stays moderate.</p>
+        </li>
+        <li>
+          <h3>Modelling as a starting point, not a plan</h3>
+          <p>The model provides a basic structure based on traffic logic. Local design, participation and goals beyond traffic have to be added in the planning process.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="project-section">
+      <h2>Contribution and outlook</h2>
+      <ul class="points" style="max-width: 48rem;">
+        <li><strong>Practical:</strong> superblockify allows fast, low-cost and still holistic superblock planning for whole districts, for administrations, planning offices and research.</li>
+        <li><strong>Scale:</strong> displacement effects can also arise between superblock districts. Future work should model whole cities; here, that was computationally possible only for Darmstadt.</li>
+        <li><strong>Data:</strong> superblocks are more than traffic calming. Heat, green space and air quality data could guide the zoning, for example along urban heat islands.</li>
+      </ul>
+    </section>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <a href="../imprint.html">Imprint / Legal Notice</a>
+  <a href="../privacy.html">Privacy</a>
+</footer>
+
+</body>
+</html>

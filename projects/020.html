@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automated tender monitor — Paul Sauter</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+</head>
+<body class="subpage project-page">
+
+<header class="site-header">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <span class="theme-toggle-square"></span>
+  </button>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="../contact.html">contact</a>
+    <a href="../cv.html">cv</a>
+    <a href="../social.html">social</a>
+  </nav>
+</header>
+
+<section class="name-bar page-head">
+  <a class="back-link" href="../index.html">&larr; back</a>
+  <h1 class="page-title">Automated tender monitor</h1>
+  <p class="project-meta"><span>020</span><span>2026</span><span>Work · Internal tool</span><span>digitalisation &amp; tools · modelling &amp; coding</span></p>
+</section>
+
+<main class="page-body">
+  <article class="project">
+
+    <div class="project-intro">
+      <p class="lead">Consultancies live from public tenders, but finding the right ones means reading through hundreds of notices a day. For a consultancy, I built a monitor that <strong>fetches every new public tender each working day, pre-filters it, has a language model score it against the firm's profile</strong> and sends the team a short, ranked email before the working day starts.</p>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Work project, internal tool for a consultancy</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Sources</dt><dd>oeffentlichevergabe.de (German public procurement data service), TED (EU)</dd></div>
+        <div><dt>Stack</dt><dd>Python, SQLite, GitHub Actions, Claude Haiku via the Anthropic API</dd></div>
+        <div><dt>Schedule</dt><dd>Monday to Friday, early morning; on Mondays it fetches Friday to Sunday</dd></div>
+      </dl>
+    </div>
+
+    <section class="project-section">
+      <h2>How it works</h2>
+      <figure class="figure flow-figure" style="margin-top: 0;">
+        <div class="flow" role="img" aria-label="Flow diagram: a scheduled run fetches notices from two databases, removes duplicates, pre-filters without a language model, scores the rest with a language model and sends an email. A profile file steers the pre-filter and the scoring, a database remembers what has been seen.">
+          <div class="flow-trigger"><span>Scheduled run</span><span>GitHub Actions · Mon–Fri · early morning</span></div>
+
+          <div class="flow-step">
+            <span class="flow-no">01</span>
+            <h3>Fetch</h3>
+            <ul>
+              <li><b>oeffentlichevergabe.de</b> daily ZIP with eForms XML, the main source for Germany</li>
+              <li><b>TED</b> EU-wide contract notices</li>
+            </ul>
+          </div>
+          <div class="flow-step">
+            <span class="flow-no">02</span>
+            <h3>Deduplicate</h3>
+            <ul>
+              <li>Notices already seen are skipped</li>
+              <li>German notices on TED are matched by procedure ID</li>
+              <li>Amendments are linked to their procedure</li>
+            </ul>
+          </div>
+          <div class="flow-step">
+            <span class="flow-no">03</span>
+            <h3>Pre-filter</h3>
+            <ul>
+              <li>No language model, no cost</li>
+              <li>CPV code prefixes</li>
+              <li>Positive and negative keywords</li>
+              <li>Minimum contract value, deadline</li>
+            </ul>
+          </div>
+          <div class="flow-step is-ai">
+            <span class="flow-no">04</span>
+            <h3>Score</h3>
+            <ul>
+              <li>Claude Haiku rates each notice against the firm's profile</li>
+              <li>Score 0–10 with a short reason</li>
+            </ul>
+          </div>
+          <div class="flow-step is-out">
+            <span class="flow-no">05</span>
+            <h3>Email</h3>
+            <ul>
+              <li>Matches above the threshold</li>
+              <li>Below the threshold, with score</li>
+              <li>Changes to known procedures</li>
+              <li>Errors and costs in the footer</li>
+            </ul>
+          </div>
+
+          <div class="flow-store flow-db"><span class="flow-tag">Memory</span><b>SQLite database</b><span>seen notices, scores, what was reported; written back after each run</span></div>
+          <div class="flow-store flow-profile"><span class="flow-tag">Steering</span><b>Profile file (YAML)</b><span>CPV codes, keywords, value limit, suitability, good and bad examples, recipients, threshold; sent in full as the system prompt</span></div>
+        </div>
+        <figcaption><b>Fig. 1</b> From the procurement databases to the team's inbox. One profile file steers both the free pre-filter and the paid scoring.</figcaption>
+      </figure>
+    </section>
+
+    <div class="project-cols is-flush">
+      <section class="project-col">
+        <h2>Filtering in detail</h2>
+        <ul class="points">
+          <li><strong>CPV codes:</strong> prefix matching. Trailing zeros are cut, so 79400000 matches every code starting with 794. The shorter the prefix, the more noise.</li>
+          <li><strong>Keywords:</strong> substring search in title, description and lots. Short abbreviations in capitals (e.g. SUMP) only count as whole words.</li>
+          <li><strong>Negative keywords:</strong> exclude a notice if they appear in the title and no positive keyword does.</li>
+          <li><strong>Prior information notices</strong> often have no deadline and therefore always go to scoring.</li>
+        </ul>
+      </section>
+
+      <section class="project-col">
+        <h2>Changes to procedures</h2>
+        <p>In eForms, an amendment gets a new notice ID but keeps the procedure ID. The monitor follows the procedure and only reports an amendment if the procedure had already been reported and <strong>its deadline has changed</strong>. These appear in their own section of the email.</p>
+      </section>
+    </div>
+
+    <section class="project-section">
+      <h2>Calibrating the threshold</h2>
+      <p>The email lists every scored notice below the threshold, with its score. This makes the monitor easy to tune during two to four weeks of running in parallel.</p>
+      <ol class="steps" style="margin-top: 1.5rem;">
+        <li><span class="step-label">01 Start</span><span class="step-title">Threshold 5</span><p>Begin with a medium score threshold.</p></li>
+        <li><span class="step-label">02 Missed</span><span class="step-title">Relevant below?</span><p>Lower the threshold or add the case as a good example.</p></li>
+        <li><span class="step-label">03 Noise</span><span class="step-title">Too many matches?</span><p>Raise the threshold or add the case as a bad example.</p></li>
+        <li><span class="step-label">04 Not listed</span><span class="step-title">Stuck in pre-filter</span><p>Add the missing CPV code or keyword to the profile.</p></li>
+      </ol>
+      <p style="margin-top: 1.5rem;">Real cases, good matches and false alarms, are the most effective lever for better scores. A change to the profile takes effect from the next run.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Costs and safeguards</h2>
+      <div class="stats">
+        <div><span class="stat-value">$0.0005</span><span class="stat-label">per scored notice</span></div>
+        <div><span class="stat-value">60–150</span><span class="stat-label">scored notices on a typical day</span></div>
+        <div><span class="stat-value">$0.03–0.08</span><span class="stat-label">per day</span></div>
+      </div>
+      <ul class="points" style="max-width: 48rem; margin-top: 1.5rem;">
+        <li><strong>Prompt caching:</strong> the profile is sent as a cached system prompt, which keeps each call cheap.</li>
+        <li><strong>Caps:</strong> at most 300 scored notices per run, and scoring stops at $1 per run. Notices beyond the cap appear unscored in the email.</li>
+        <li><strong>Robust runs:</strong> partial failures, such as TED being unreachable, do not stop the run and are noted in the email footer. If a run fails completely, GitHub sends an alert.</li>
+        <li><strong>Testing:</strong> a dry-run mode scores only a few notices, sends nothing and writes the email to a local file.</li>
+      </ul>
+    </section>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <a href="../imprint.html">Imprint / Legal Notice</a>
+  <a href="../privacy.html">Privacy</a>
+</footer>
+
+</body>
+</html>

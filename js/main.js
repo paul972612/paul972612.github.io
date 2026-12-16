@@ -34,7 +34,7 @@
 
   function chronologicalOrder() {
     return allProjects.slice().sort(function (a, b) {
-      return parseInt(a.id, 10) - parseInt(b.id, 10);
+      return parseInt(b.id, 10) - parseInt(a.id, 10);
     });
   }
 
@@ -108,9 +108,30 @@
 
   // Placeholder texts ("Lorem ipsum ...") stay in the data but are not shown;
   // a real description appears as soon as it is filled in.
-  function hasDescription(project) {
-    var text = (project.description || "").trim();
-    return text !== "" && !/^lorem ipsum/i.test(text);
+  // A description is either one text or a list of three steps
+  // (aim, approach, outcome), shown as a short bullet list.
+  function descriptionSteps(project) {
+    var d = project.description || "";
+    var steps = Array.isArray(d) ? d : [d];
+    steps = steps.map(function (s) { return String(s).trim(); })
+      .filter(function (s) { return s !== ""; });
+    if (!steps.length || /^lorem ipsum/i.test(steps[0])) return [];
+    return steps;
+  }
+
+  var STEP_LABELS = ["Aim", "Approach", "Outcome"];
+
+  function descriptionHtml(project) {
+    var steps = descriptionSteps(project);
+    if (!steps.length) return "";
+    if (steps.length === 1) {
+      return '<p class="tile-description">' + escapeHtml(steps[0]) + "</p>";
+    }
+    return '<ul class="tile-steps">' + steps.map(function (s, i) {
+      return "<li>" +
+        (STEP_LABELS[i] ? '<strong class="tile-step-label">' + STEP_LABELS[i] + ":</strong> " : "") +
+        escapeHtml(s) + "</li>";
+    }).join("") + "</ul>";
   }
 
   function tileTop(project) {
@@ -131,6 +152,18 @@
       cell.className = "tile-cell";
 
       var flipped = project.id === state.flippedId;
+
+      // own project page on this site: a wide button under the summary, same tab
+      var moreHtml = project.page
+        ? '<a class="tile-more" href="' + escapeHtml(project.page) + '">' +
+            "<span>MORE</span><span>→</span></a>"
+        : "";
+
+      // a live tool: the same wide button, opens in a new tab
+      if (project.tool) {
+        moreHtml += '<a class="tile-more" href="' + escapeHtml(project.tool) +
+          '" target="_blank" rel="noopener"><span>OPEN THE TOOL</span><span>↗</span></a>';
+      }
 
       var linkHtml = "";
       if (project.link) {
@@ -155,9 +188,8 @@
               '<div class="tile-back-body">' +
                 '<h3 class="tile-back-title">' + escapeHtml(project.title) + "</h3>" +
                 '<p class="tile-summary">' + escapeHtml(project.summary) + "</p>" +
-                (hasDescription(project)
-                  ? '<p class="tile-description">' + escapeHtml(project.description) + "</p>"
-                  : "") +
+                moreHtml +
+                descriptionHtml(project) +
                 '<p class="tile-tags">' + tags + "</p>" +
               "</div>" +
               '<div class="tile-meta">' + linkHtml + "</div>" +
@@ -186,7 +218,7 @@
     // the document-level "click outside closes it" listener below never sees them.
     e.stopPropagation();
 
-    if (e.target.closest(".tile-link")) {
+    if (e.target.closest(".tile-link, .tile-more")) {
       // let the link navigate; don't flip the tile
       return;
     }

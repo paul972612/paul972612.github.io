@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban governance and sustainable mobility — Paul Sauter</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+</head>
+<body class="subpage project-page">
+
+<header class="site-header">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <span class="theme-toggle-square"></span>
+  </button>
+
+  <nav class="site-nav" aria-label="Primary">
+    <a href="../contact.html">contact</a>
+    <a href="../cv.html">cv</a>
+    <a href="../social.html">social</a>
+  </nav>
+</header>
+
+<section class="name-bar page-head">
+  <a class="back-link" href="../index.html">&larr; back</a>
+  <h1 class="page-title">Urban governance and sustainable mobility</h1>
+  <p class="project-meta"><span>015</span><span>2026</span><span>Uni · Master's thesis</span><span>governance · mobility · data science · modelling &amp; coding</span></p>
+</section>
+
+<main class="page-body">
+  <article class="project">
+
+    <div class="project-intro">
+      <p class="lead">Urban governance is widely seen as the framework that shapes sustainable mobility, yet empirical city typologies barely include it: at most through single variables, often not at all. To my knowledge, this thesis is the first to classify <strong>all EU cities with more than 100,000 inhabitants along a complete block of governance and a complete block of mobility variables together</strong>, and it shows which governance configurations occur alongside which mobility patterns.</p>
+
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Master's thesis, an empirical cluster analysis</dd></div>
+        <div><dt>Programme</dt><dd>Urban Futures (M.A.), FH Potsdam</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Data</dt><dd>417 cities, 25 indicators</dd></div>
+        <div><dt>Methods</dt><dd>PCA, k-means clustering, built in Python</dd></div>
+      </dl>
+    </div>
+
+    <div class="project-cols is-flush">
+      <section class="project-col">
+        <h2>Research gap</h2>
+        <ul class="points">
+          <li><strong>Content:</strong> governance is well established as a framework for sustainable mobility, but always as a factor that explains mobility, never as an equal object of analysis.</li>
+          <li><strong>Method:</strong> city typologies based on cluster analysis are either mobility-based, with governance marginal or missing, or governance-based, with mobility as a sub-field. A balanced combination of both is missing.</li>
+          <li><strong>Scale:</strong> studies cover either cities within one country or the whole EU, but then countries instead of cities. Global frameworks resolve Europe into just four clusters.</li>
+        </ul>
+      </section>
+
+      <section class="project-col">
+        <h2>Research question</h2>
+        <div class="question">
+          <p>How can EU cities be classified by their urban governance and their mobility structures?</p>
+          <ol>
+            <li>How can urban governance and urban mobility be measured and operationalised?</li>
+            <li>Which key dimensions structure the clusters?</li>
+            <li>Which patterns does the typology reveal?</li>
+            <li>How do modes of governance relate to the mobility structures of the city types?</li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <section class="project-section">
+      <h2>Data and method</h2>
+      <ol class="steps">
+        <li><span class="step-label">01 Case selection</span><span class="step-title">417 cities</span><p>Eurostat City Statistics: all EU cities with 100,000+ inhabitants, every member state represented.</p></li>
+        <li><span class="step-label">02 Data collection</span><span class="step-title">25 indicators</span><p>17 on governance, 8 on mobility, from Eurostat, national portals, city websites and the literature.</p></li>
+        <li><span class="step-label">03 Preparation</span><span class="step-title">Imputation, z-scores</span><p>3.6% missing values imputed, then all values z-standardised.</p></li>
+        <li><span class="step-label">04 Reduction</span><span class="step-title">Separate PCA</span><p>Varimax-rotated; 5 governance and 3 mobility components.</p></li>
+        <li><span class="step-label">05 Typology</span><span class="step-title">k-means, k = 8</span><p>One joint clustering across all 8 component scores.</p></li>
+      </ol>
+
+      <div class="project-cols" style="margin-top: 2rem;">
+        <div>
+          <h2 class="step-label" style="margin: 0 0 0.6rem;">Governance: 5 components</h2>
+          <ol class="type-list">
+            <li><span>1</span><div><strong>Innovative governance:</strong> real-world labs, vertical cooperation, sustainable urban mobility plans, regulation of car traffic</div></li>
+            <li><span>2</span><div><strong>Independent:</strong> financial autonomy, own revenue</div></li>
+            <li><span>3</span><div><strong>Resource-rich:</strong> spending per capita, staff, voter turnout</div></li>
+            <li><span>4</span><div><strong>Social democratic:</strong> share of seats in the city council</div></li>
+            <li><span>5</span><div><strong>Green-left-female:</strong> green and left seats and share of women vs. right-wing seats</div></li>
+          </ol>
+        </div>
+        <div>
+          <h2 class="step-label" style="margin: 0 0 0.6rem;">Mobility: 3 components</h2>
+          <ol class="type-list">
+            <li><span>1</span><div><strong>Car-oriented:</strong> high share of car trips, little walking</div></li>
+            <li><span>2</span><div><strong>Cycling-optimised:</strong> high cycling share, low car ownership, few accidents</div></li>
+            <li><span>3</span><div><strong>Multimodal:</strong> public transport share and shared micromobility</div></li>
+          </ol>
+        </div>
+      </div>
+
+      <figure class="figure">
+        <img src="img/015-cluster-profiles.jpg" alt="Line chart: the mean scores of the eight clusters on all eight principal components" loading="lazy">
+        <figcaption><b>Fig. 1</b> Cluster profiles in PCA space: the mean of each cluster on all eight principal components; 0 = EU average. Each line is a city type, each axis a governance or mobility dimension. The eight types do not line up on a good–bad scale but form different configurations.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2>Key findings</h2>
+      <div class="figure-side is-half">
+        <ol class="findings" style="grid-template-columns: minmax(0, 1fr);">
+          <li>
+            <h3>Governance structures matter more than party politics</h3>
+            <p>Two clusters with opposite party politics, one social democratic (77.4%) and one conservative (65.9%), have almost identical mobility profiles (68.6% vs. 66.6% of trips by car). The left–right axis has no effect.</p>
+          </li>
+          <li>
+            <h3>The axis that counts is green vs. right</h3>
+            <p>Across all 417 cities, a high share of green, left and female council members goes along with more cycling, lower car ownership and fewer fatal accidents (r = −0.38). For the first time, this is shown quantitatively for all of Europe rather than for single countries.</p>
+          </li>
+          <li>
+            <h3>Money matters, not local autonomy</h3>
+            <p>Spending per capita correlates with the cycling share at r = +0.60, the share of own tax revenue at r = −0.21. Two clusters reach the same cycling share (18.5% and 19.6%) with completely different autonomy (64.6% vs. 31.5%). Part of the lever lies above the city.</p>
+          </li>
+          <li>
+            <h3>Modes of governance appear as metagovernance</h3>
+            <p>The modes do not appear as alternatives but in mixed forms. Resource-rich administrations that can always step in (the “shadow of hierarchy”) add participatory and network-based methods. Market-based governance shows no link to high cycling shares.</p>
+          </li>
+          <li>
+            <h3>Collaborative governance comes with niche innovations</h3>
+            <p>Two clusters have similarly high public transport shares, but only one has shared mobility (2.26 vs. 0.70 services per city) and real-world labs (6.15 vs. 0.65). Collaborative governance appears where new forms of mobility emerge as niche innovations; the analysis says nothing about cause and effect.</p>
+          </li>
+          <li>
+            <h3>Three spatial logics</h3>
+            <p>First, national and regional patterns (Northern Europe, Central Eastern Europe, Germany/Italy, France). Second, metropolises without a spatial pattern, defined by size and density rather than location. Third, other factors such as economic strength and path dependency.</p>
+          </li>
+        </ol>
+        <figure class="figure findings-map">
+          <img src="img/015-map.jpg" alt="Map of Europe with all 417 cities as dots coloured by cluster" loading="lazy">
+          <figcaption><b>Fig. 2</b> All 417 cities by cluster; the colours match the eight city types below.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>The eight city types</h2>
+      <figure class="figure ct-figure" style="margin-top: 0;">
+      <div class="ct-grid">
+      <article class="ct-card" style="--c:#2BAA9E;--ink:#FFFFFF;--sub:rgba(255,255,255,.72);">
+        <header class="ct-band"><p class="ct-eyebrow">Cluster 0<span>n = 36</span></p><h3>Resource-rich Nordic cycling cities</h3></header>
+        <div class="ct-body">
+          <dl class="ct-cities">
+            <div><dt>Central</dt><dd>Lahti, Norrköping, Tampere</dd></div>
+            <div><dt>Largest</dt><dd>Hamburg, Göteborg, Helsinki</dd></div>
+            <div><dt>Smallest</dt><dd>Randers, Silkeborg, Södertälje</dd></div>
+          </dl>
+          <ul class="ct-inds">
+            <li><div class="ct-head"><span>City staff</span><b>701.5</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:36.40%"></s></div><div class="ct-foot"><span>per 10,000 inhabitants</span><span>EU avg. 270.7</span></div></li>
+            <li><div class="ct-head"><span>Spending per capita</span><b>8,770</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:35.00%"></s></div><div class="ct-foot"><span>EUR per year</span><span>EU avg. 3,254</span></div></li>
+            <li><div class="ct-head"><span>Modal split cycling</span><b>18.5%</b></div><div class="ct-track"><i style="width:89.05%"></i><s style="left:42.36%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 8.8%</span></div></li>
+            <li><div class="ct-head"><span>Car ownership</span><b>374.5</b></div><div class="ct-track"><i style="width:54.24%"></i><s style="left:74.87%"></s></div><div class="ct-foot"><span>cars per 1,000 inhabitants</span><span>EU avg. 516.9</span></div></li>
+            <li><div class="ct-head"><span>Road deaths</span><b>0.166</b></div><div class="ct-track"><i style="width:43.87%"></i><s style="left:70.29%"></s></div><div class="ct-foot"><span>deaths per 10,000 inhabitants</span><span>EU avg. 0.266</span></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ct-card" style="--c:#E07B2A;--ink:#FFFFFF;--sub:rgba(255,255,255,.72);">
+        <header class="ct-band"><p class="ct-eyebrow">Cluster 1<span>n = 89</span></p><h3>German-Italian car cities</h3></header>
+        <div class="ct-body">
+          <dl class="ct-cities">
+            <div><dt>Central</dt><dd>Genoa, Salerno, Naples</dd></div>
+            <div><dt>Largest</dt><dd>Naples, Palermo, Genoa</dd></div>
+            <div><dt>Smallest</dt><dd>Cosenza, Kaiserslautern, Fréjus</dd></div>
+          </dl>
+          <ul class="ct-inds">
+            <li><div class="ct-head"><span>Social democratic seats</span><b>26.0%</b></div><div class="ct-track"><i style="width:31.69%"></i><s style="left:26.94%"></s></div><div class="ct-foot"><span>share of seats</span><span>EU avg. 22.1%</span></div></li>
+            <li><div class="ct-head"><span>City staff</span><b>122.3</b></div><div class="ct-track"><i style="width:16.44%"></i><s style="left:36.40%"></s></div><div class="ct-foot"><span>per 10,000 inhabitants</span><span>EU avg. 270.7</span></div></li>
+            <li><div class="ct-head"><span>Financial autonomy</span><b>42.2%</b></div><div class="ct-track"><i style="width:61.63%"></i><s style="left:65.42%"></s></div><div class="ct-foot"><span>share of own revenue</span><span>EU avg. 44.8%</span></div></li>
+            <li><div class="ct-head"><span>Modal split car</span><b>73.4%</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:73.26%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 57.0%</span></div></li>
+            <li><div class="ct-head"><span>Modal split walking</span><b>9.6%</b></div><div class="ct-track"><i style="width:26.79%"></i><s style="left:45.22%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 16.2%</span></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ct-card" style="--c:#2EAF62;--ink:#FFFFFF;--sub:rgba(255,255,255,.72);">
+        <header class="ct-band"><p class="ct-eyebrow">Cluster 2<span>n = 27</span></p><h3>Innovative metropolises</h3></header>
+        <div class="ct-body">
+          <dl class="ct-cities">
+            <div><dt>Central</dt><dd>Málaga, Bordeaux, Kraków</dd></div>
+            <div><dt>Largest</dt><dd>Paris, Madrid, Barcelona</dd></div>
+            <div><dt>Smallest</dt><dd>Košice, Kaunas, Bratislava</dd></div>
+          </dl>
+          <ul class="ct-inds">
+            <li><div class="ct-head"><span>Cooperations</span><b>9.96</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:39.74%"></s></div><div class="ct-foot"><span>per city</span><span>EU avg. 4.20</span></div></li>
+            <li><div class="ct-head"><span>Digital participation platforms</span><b>0.444</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:41.86%"></s></div><div class="ct-foot"><span>per city</span><span>EU avg. 0.197</span></div></li>
+            <li><div class="ct-head"><span>Real-world labs</span><b>6.15</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:23.32%"></s></div><div class="ct-foot"><span>per city</span><span>EU avg. 1.52</span></div></li>
+            <li><div class="ct-head"><span>Modal split public transport</span><b>35.6%</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:48.23%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 18.2%</span></div></li>
+            <li><div class="ct-head"><span>Shared micromobility</span><b>2.26</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:29.73%"></s></div><div class="ct-foot"><span>services per city</span><span>EU avg. 0.71</span></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ct-card" style="--c:#7B3F00;--ink:#FFFFFF;--sub:rgba(255,255,255,.72);">
+        <header class="ct-band"><p class="ct-eyebrow">Cluster 3<span>n = 54</span></p><h3>Right-leaning car and bus cities</h3></header>
+        <div class="ct-body">
+          <dl class="ct-cities">
+            <div><dt>Central</dt><dd>Venice, Olsztyn, Stara Zagora</dd></div>
+            <div><dt>Largest</dt><dd>Sofia, Wrocław, Gdańsk</dd></div>
+            <div><dt>Smallest</dt><dd>Liberec, Tarnów, Kecskemét</dd></div>
+          </dl>
+          <ul class="ct-inds">
+            <li><div class="ct-head"><span>Right-wing seats</span><b>32.2%</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:38.97%"></s></div><div class="ct-foot"><span>share of seats</span><span>EU avg. 13.3%</span></div></li>
+            <li><div class="ct-head"><span>Women in council</span><b>28.0%</b></div><div class="ct-track"><i style="width:53.80%"></i><s style="left:74.74%"></s></div><div class="ct-foot"><span>share of seats</span><span>EU avg. 38.9%</span></div></li>
+            <li><div class="ct-head"><span>Modal split public transport</span><b>30.5%</b></div><div class="ct-track"><i style="width:80.82%"></i><s style="left:48.23%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 18.2%</span></div></li>
+            <li><div class="ct-head"><span>Car ownership</span><b>587.5</b></div><div class="ct-track"><i style="width:85.10%"></i><s style="left:74.87%"></s></div><div class="ct-foot"><span>cars per 1,000 inhabitants</span><span>EU avg. 516.9</span></div></li>
+            <li><div class="ct-head"><span>Road deaths</span><b>0.347</b></div><div class="ct-track"><i style="width:91.70%"></i><s style="left:70.29%"></s></div><div class="ct-foot"><span>deaths per 10,000 inhabitants</span><span>EU avg. 0.266</span></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ct-card" style="--c:#E03E3E;--ink:#FFFFFF;--sub:rgba(255,255,255,.72);">
+        <header class="ct-band"><p class="ct-eyebrow">Cluster 4<span>n = 20</span></p><h3>French social democratic car cities</h3></header>
+        <div class="ct-body">
+          <dl class="ct-cities">
+            <div><dt>Central</dt><dd>Nancy, Clermont-Ferrand, Nantes</dd></div>
+            <div><dt>Largest</dt><dd>Lille, Marseille, Nantes</dd></div>
+            <div><dt>Smallest</dt><dd>Poitiers, Fort-de-France, Avignon</dd></div>
+          </dl>
+          <ul class="ct-inds">
+            <li><div class="ct-head"><span>Conservative seats</span><b>13.2%</b></div><div class="ct-track"><i style="width:18.90%"></i><s style="left:50.10%"></s></div><div class="ct-foot"><span>share of seats</span><span>EU avg. 35.0%</span></div></li>
+            <li><div class="ct-head"><span>Social democratic seats</span><b>77.4%</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:26.94%"></s></div><div class="ct-foot"><span>share of seats</span><span>EU avg. 22.1%</span></div></li>
+            <li><div class="ct-head"><span>Spending per capita</span><b>1,685</b></div><div class="ct-track"><i style="width:18.13%"></i><s style="left:35.00%"></s></div><div class="ct-foot"><span>EUR per year</span><span>EU avg. 3,254</span></div></li>
+            <li><div class="ct-head"><span>Modal split car</span><b>68.6%</b></div><div class="ct-track"><i style="width:88.17%"></i><s style="left:73.26%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 57.0%</span></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ct-card" style="--c:#D4B800;--ink:#1A1D21;--sub:rgba(26,29,33,.62);">
+        <header class="ct-band"><p class="ct-eyebrow">Cluster 5<span>n = 50</span></p><h3>Conservative car cities</h3></header>
+        <div class="ct-body">
+          <dl class="ct-cities">
+            <div><dt>Central</dt><dd>Włocławek, Elbląg, Split</dd></div>
+            <div><dt>Largest</dt><dd>Lyon, Toulouse, Łódź</dd></div>
+            <div><dt>Smallest</dt><dd>Wałbrzych, Chorzów, Włocławek</dd></div>
+          </dl>
+          <ul class="ct-inds">
+            <li><div class="ct-head"><span>Conservative seats</span><b>65.9%</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:50.10%"></s></div><div class="ct-foot"><span>share of seats</span><span>EU avg. 35.0%</span></div></li>
+            <li><div class="ct-head"><span>Social democratic seats</span><b>6.0%</b></div><div class="ct-track"><i style="width:7.31%"></i><s style="left:26.94%"></s></div><div class="ct-foot"><span>share of seats</span><span>EU avg. 22.1%</span></div></li>
+            <li><div class="ct-head"><span>Spending per capita</span><b>2,020</b></div><div class="ct-track"><i style="width:21.72%"></i><s style="left:35.00%"></s></div><div class="ct-foot"><span>EUR per year</span><span>EU avg. 3,254</span></div></li>
+            <li><div class="ct-head"><span>Modal split car</span><b>66.6%</b></div><div class="ct-track"><i style="width:85.60%"></i><s style="left:73.26%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 57.0%</span></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ct-card" style="--c:#7A8C1E;--ink:#FFFFFF;--sub:rgba(255,255,255,.72);">
+        <header class="ct-band"><p class="ct-eyebrow">Cluster 6<span>n = 61</span></p><h3>More innovative walking cities with few resources</h3></header>
+        <div class="ct-body">
+          <dl class="ct-cities">
+            <div><dt>Central</dt><dd>Ourense, Iași, Burgos</dd></div>
+            <div><dt>Largest</dt><dd>Vienna, Lisbon, Bucharest</dd></div>
+            <div><dt>Smallest</dt><dd>Tartu, Buzău, Girona</dd></div>
+          </dl>
+          <ul class="ct-inds">
+            <li><div class="ct-head"><span>City staff</span><b>329.6</b></div><div class="ct-track"><i style="width:44.32%"></i><s style="left:36.40%"></s></div><div class="ct-foot"><span>per 10,000 inhabitants</span><span>EU avg. 270.7</span></div></li>
+            <li><div class="ct-head"><span>Spending per capita</span><b>1,712</b></div><div class="ct-track"><i style="width:18.42%"></i><s style="left:35.00%"></s></div><div class="ct-foot"><span>EUR per year</span><span>EU avg. 3,254</span></div></li>
+            <li><div class="ct-head"><span>Real-world labs</span><b>1.95</b></div><div class="ct-track"><i style="width:29.94%"></i><s style="left:23.32%"></s></div><div class="ct-foot"><span>per city</span><span>EU avg. 1.52</span></div></li>
+            <li><div class="ct-head"><span>Modal split walking</span><b>33.8%</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:45.22%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 16.2%</span></div></li>
+            <li><div class="ct-head"><span>Car ownership</span><b>441.2</b></div><div class="ct-track"><i style="width:63.91%"></i><s style="left:74.87%"></s></div><div class="ct-foot"><span>cars per 1,000 inhabitants</span><span>EU avg. 516.9</span></div></li>
+          </ul>
+        </div>
+      </article>
+      <article class="ct-card" style="--c:#8B3FC4;--ink:#FFFFFF;--sub:rgba(255,255,255,.72);">
+        <header class="ct-band"><p class="ct-eyebrow">Cluster 7<span>n = 80</span></p><h3>Dependent, efficient cycling cities</h3></header>
+        <div class="ct-body">
+          <dl class="ct-cities">
+            <div><dt>Central</dt><dd>Bonn, Arnhem, Jena</dd></div>
+            <div><dt>Largest</dt><dd>Dublin, Cologne, The Hague</dd></div>
+            <div><dt>Smallest</dt><dd>Deventer, Venlo, Trier</dd></div>
+          </dl>
+          <ul class="ct-inds">
+            <li><div class="ct-head"><span>Financial autonomy</span><b>31.5%</b></div><div class="ct-track"><i style="width:46.00%"></i><s style="left:65.42%"></s></div><div class="ct-foot"><span>share of own revenue</span><span>EU avg. 44.8%</span></div></li>
+            <li><div class="ct-head"><span>Spending per capita</span><b>4,792</b></div><div class="ct-track"><i style="width:51.55%"></i><s style="left:35.00%"></s></div><div class="ct-foot"><span>EUR per year</span><span>EU avg. 3,254</span></div></li>
+            <li><div class="ct-head"><span>City staff</span><b>208.7</b></div><div class="ct-track"><i style="width:28.06%"></i><s style="left:36.40%"></s></div><div class="ct-foot"><span>per 10,000 inhabitants</span><span>EU avg. 270.7</span></div></li>
+            <li><div class="ct-head"><span>Modal split cycling</span><b>19.6%</b></div><div class="ct-track"><i style="width:94.34%"></i><s style="left:42.36%"></s></div><div class="ct-foot"><span>share</span><span>EU avg. 8.8%</span></div></li>
+            <li><div class="ct-head"><span>Road deaths</span><b>0.190</b></div><div class="ct-track"><i style="width:50.21%"></i><s style="left:70.29%"></s></div><div class="ct-foot"><span>deaths per 10,000 inhabitants</span><span>EU avg. 0.266</span></div></li>
+          </ul>
+        </div>
+      </article>
+      </div>
+        <figcaption><b>Fig. 3</b> For each cluster: central, largest and smallest cities and the most distinctive indicators as raw values; the dark tick marks the EU average.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2>Contribution</h2>
+      <ul class="points" style="max-width: 48rem;">
+        <li><strong>Empirical:</strong> the first typology of European cities that gives governance and mobility equal weight, with a finer resolution than global frameworks that group Europe into four clusters.</li>
+        <li><strong>Methodological:</strong> a new indicator set and database for 417 cities that captures new forms of governance and mobility governance, unlike existing indices.</li>
+        <li><strong>Practical:</strong> benchmarking and self-assessment for cities, and a matrix of governance structure and mobility challenge for targeted policy transfer.</li>
+      </ul>
+    </section>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <a href="../imprint.html">Imprint / Legal Notice</a>
+  <a href="../privacy.html">Privacy</a>
+</footer>
+
+</body>
+</html>
