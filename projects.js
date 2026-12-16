@@ -31,7 +31,7 @@ window.PROJECTS_DATA = {
       "topics": ["mobility", "urban development"],
       "skills": ["research"],
       "summary": "Concept development for sustainable mobility at a student residence in Berlin.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "The task was to develop a first mobility and parking concept for a new residence with 320 student apartments. I analysed the residents' travel behaviour, the infrastructure the landlord can provide and the surrounding public infrastructure, and refined the concept with the specialist planners. At its core is a social mobility hub with sharing services, secure bike parking and lockers, linked to nearby public transport, neighbouring car parks and a cycle superhighway.",
       "link": ""
     },
     {
@@ -42,7 +42,7 @@ window.PROJECTS_DATA = {
       "topics": ["mobility", "urban development"],
       "skills": ["workshops", "transformation management & PMO"],
       "summary": "Workshop-based first mobility concept for a new urban quarter in Berlin, developed with multiple stakeholders.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "A new district with around 4,000 homes was poorly served by transport and was meant to become a low-car neighbourhood. In three workshops with the developer, the architects and numerous specialist planners, which I helped prepare and moderate, we drew up a first concept for mobility services and infrastructure. Its key elements are neighbourhood car parks, interim public transport services, social mobility hubs and generous cycle parking.",
       "link": ""
     },
     {
@@ -53,7 +53,7 @@ window.PROJECTS_DATA = {
       "topics": ["mobility", "economy"],
       "skills": ["research", "data science"],
       "summary": "Analysis of mobility supply and demand and a strategy for sustainable mobility for a regional economic development agency in Baden-Württemberg.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "A region shaped by the automotive supply industry wanted a basis for a sustainable mobility economy as part of a publicly funded transformation programme. Together with a consultancy partner, I analysed mobility supply and demand across the region using data analysis and desk research. Based on this, we developed a strategy for sustainable mobility and supported its implementation and follow-up events.",
       "link": ""
     },
     {
@@ -86,7 +86,7 @@ window.PROJECTS_DATA = {
       "topics": ["mobility", "governance"],
       "skills": ["transformation management & PMO", "research"],
       "summary": "Mobility consulting for a hotel developer, including coordination with the city administration.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "For a planned hotel, the developer needed mobility documents to prepare its coordination with the district's urban planning and heritage authorities. I set out the expected mobility demand and its possible effects, such as parking pressure, prepared the documents and accompanied a meeting with the district. The result was a clear line of argument that eased the coordination and addressed questions on mobility impacts early.",
       "link": ""
     },
     {
@@ -97,7 +97,7 @@ window.PROJECTS_DATA = {
       "topics": ["urban development", "governance"],
       "skills": ["workshops"],
       "summary": "Kick-off workshop for the digital city centre strategy of a city in North Rhine-Westphalia.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "A city in the Ruhr area wanted to start developing a digital strategy for its city centre. In a workshop with the city administration, economic development, universities and retail experts, I gave an input talk on current trends, followed by sparring and joint brainstorming. Together we sketched possible strategies on mobility and parking management, retail, public space and greening, which served as the starting point for the strategy process.",
       "link": ""
     },
     {
@@ -108,7 +108,7 @@ window.PROJECTS_DATA = {
       "topics": ["mobility", "economy"],
       "skills": ["workshops", "transformation management & PMO"],
       "summary": "Talks, workshops and peer-to-peer concepts on sustainable corporate mobility.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "Many companies want to make their employees' mobility more sustainable but struggle with implementation, especially in rural areas. In workshops for a national association for corporate mobility and at a regional forum on rural corporate mobility, we discussed measures, obstacles and cooperative solutions such as shared mobility hubs. At an event of Zukunftsnetz Mobilität NRW, I gave a keynote on why a new kind of corporate mobility is feasible when companies, municipalities and networks tackle it together.",
       "link": ""
     },
     {
@@ -119,7 +119,7 @@ window.PROJECTS_DATA = {
       "topics": ["mobility", "economy"],
       "skills": ["workshops", "research"],
       "summary": "Talk and project sparring on mobility for a real estate developer.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "A real estate developer wanted to find out how mobility and urban development could make its properties on a large site near a central railway station more attractive and valuable. In a talk and a subsequent workshop, I worked through questions of mobility, accessibility and quality of public space with the team. The outcome was a set of starting points for developing the properties and making them more attractive for tenants and users.",
       "link": ""
     },
     {
@@ -130,7 +130,7 @@ window.PROJECTS_DATA = {
       "topics": ["urban development", "economy"],
       "skills": ["workshops", "transformation management & PMO"],
       "summary": "Workshop-based co-development of a new branch and city centre concept for a bank in Lower Saxony.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "A bank wanted to reposition its flagship city centre branch as a future-proof location that combines personal advice, digital services and a contemporary use of space. In a three-phase process from analysis to target vision to implementation planning, I worked on the concept and service design and coordinated its spatial translation with the architects. The result is a target vision with café and event formats, a concierge role model and a digital guidance system, documented as the basis for implementation.",
       "link": ""
     },
     {
@@ -141,7 +141,7 @@ window.PROJECTS_DATA = {
       "topics": ["urban development", "mobility"],
       "skills": ["research"],
       "summary": "Term paper comparing the planning and urban design of Utrecht's Merwede district and Barcelona's superblocks.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "In this term paper, I compared Barcelona's superblocks and Utrecht's new Merwede district as two approaches to car-reduced urban development. Drawing on literature and evaluations, I analysed planning, urban design, mobility measures and participation in both cases. Barcelona transforms its existing urban fabric step by step, while Merwede was planned holistically from the outset, and both offer transferable lessons for integrating spatial, social and health dimensions into transport planning.",
       "link": ""
     },
     {
@@ -152,18 +152,7 @@ window.PROJECTS_DATA = {
       "topics": ["governance", "urban development"],
       "skills": ["workshops", "qualitative research"],
       "summary": "Workshop-based analysis of the local governance structure of a city in Bavaria and co-development of improvements.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
-      "link": ""
-    },
-    {
-      "id": "013",
-      "title": "Revitalisation project in pre-seed phase",
-      "type": "work",
-      "year": "2025",
-      "topics": ["urban development"],
-      "skills": ["research", "transformation management & PMO"],
-      "summary": "Scientific support for a revitalisation project in Hesse and initiation of a real-world lab.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "A large city in Bavaria wanted to adapt its local governance structures to achieve better results in urban development. In sparring sessions and strategy workshops with representatives of the city administration, the chamber of commerce, local businesses and the city council, I analysed the existing governance design and worked on transformation designs. Together we developed a new, design-led form of economic development and a strategic approach to urban governance that moves towards collaborative governance.",
       "link": ""
     },
     {
@@ -174,7 +163,7 @@ window.PROJECTS_DATA = {
       "topics": ["urban development", "economy"],
       "skills": ["workshops", "transformation management & PMO"],
       "summary": "Workshop-based multi-stakeholder strategy development for an XR hub in a city in Baden-Württemberg.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "A city in Baden-Württemberg wanted to develop a municipal XR hub that uses regional mobility data to foster urban innovation and civic engagement, and to secure state funding for it. As sparring partner, moderator and network orchestrator, I helped build a network around XR technology, ran co-creation workshops with residents, institutions and businesses, and supported the governance model and the funding application. The concept secured state funding, and the hub now serves as a testing ground from which several follow-up projects and start-ups have emerged.",
       "link": ""
     },
     {
@@ -196,7 +185,7 @@ window.PROJECTS_DATA = {
       "topics": ["mobility", "urban development"],
       "skills": ["research", "transformation management & PMO"],
       "summary": "Mobility concept for an inner-city neighbourhood development in Berlin.",
-      "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "description": "An international real estate developer is converting a former department store into an office campus with around 2,000 workstations and needed a mobility concept to match. I analysed commuting patterns, public transport capacity and access, and designed an indoor mobility hub with secure bike parking, charging, showers and lockers. The concept supported the letting of the first 1,000 workstations to the anchor tenant and enables employees to commute without a car.",
       "link": ""
     },
     {
