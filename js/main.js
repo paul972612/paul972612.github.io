@@ -106,6 +106,13 @@
     return state.randomOrder;
   }
 
+  // Placeholder texts ("Lorem ipsum ...") stay in the data but are not shown;
+  // a real description appears as soon as it is filled in.
+  function hasDescription(project) {
+    var text = (project.description || "").trim();
+    return text !== "" && !/^lorem ipsum/i.test(text);
+  }
+
   function tileTop(project) {
     return '<div class="tile-top">' +
       '<span class="tile-id">' + escapeHtml(project.id) + "</span>" +
@@ -148,7 +155,9 @@
               '<div class="tile-back-body">' +
                 '<h3 class="tile-back-title">' + escapeHtml(project.title) + "</h3>" +
                 '<p class="tile-summary">' + escapeHtml(project.summary) + "</p>" +
-                '<p class="tile-description">' + escapeHtml(project.description) + "</p>" +
+                (hasDescription(project)
+                  ? '<p class="tile-description">' + escapeHtml(project.description) + "</p>"
+                  : "") +
                 '<p class="tile-tags">' + tags + "</p>" +
               "</div>" +
               '<div class="tile-meta">' + linkHtml + "</div>" +
